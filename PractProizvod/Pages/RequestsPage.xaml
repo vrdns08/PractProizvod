@@ -1,0 +1,65 @@
+﻿<Page x:Class="PractProizvod.Pages.RequestsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:PractProizvod.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+     Title="Заявки"
+      Background="#F0F4F8" Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" Padding="24,16" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="btnBack" Content="← Назад" Background="#64748B" Foreground="White" FontSize="13" Cursor="Hand" Padding="18,8" BorderThickness="0" Click="btnBack_Click"/>
+                <TextBlock Text="Заявки на ремонт" FontSize="20" FontWeight="SemiBold" Foreground="#0F172A" VerticalAlignment="Center" Margin="20,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="12" Margin="24,20,24,16" Padding="20,16" BorderBrush="#E5E7EB" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBox x:Name="txtSearch" TextChanged="txtSearch_TextChanged" Width="240" Height="40" Padding="12,0" Background="#F3F4F6" BorderThickness="0"/>
+                    <ComboBox x:Name="cmbStatusFilter" SelectionChanged="cmbStatusFilter_SelectionChanged" Width="160" Height="40" Margin="12,0,0,0" Background="#F3F4F6" BorderThickness="0"/>
+                </StackPanel>
+
+                <Button x:Name="btnAdd" Grid.Column="1" Content="+ Создать заявку" Background="#10B981" Foreground="White" Cursor="Hand" Padding="24,10" BorderThickness="0"  Click="btnAdd_Click" Visibility="Collapsed"/>
+            </Grid>
+        </Border>
+
+        <ListView x:Name="lvRequests" Grid.Row="2" Margin="24,0,24,16" SelectionChanged="lvRequests_SelectionChanged" Background="White" BorderBrush="#E5E7EB" BorderThickness="1" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="№ заявки" Width="100" DisplayMemberBinding="{Binding request_number}"/>
+                    <GridViewColumn Header="Дата" Width="100" DisplayMemberBinding="{Binding creation_date}"/>
+                    <GridViewColumn Header="Оборудование" Width="180" DisplayMemberBinding="{Binding equipment_name}"/>
+                    <GridViewColumn Header="Клиент" Width="160" DisplayMemberBinding="{Binding client_name}"/>
+                    <GridViewColumn Header="Статус" Width="120" DisplayMemberBinding="{Binding status_name}"/>
+                    <GridViewColumn Header="Исполнитель" Width="160" DisplayMemberBinding="{Binding executor_name}"/>
+                    <GridViewColumn Header="Срок" Width="100" DisplayMemberBinding="{Binding deadline_date}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <Border Grid.Row="3" Background="White" CornerRadius="12" Margin="24,0,24,24" Padding="16,12" BorderBrush="#E5E7EB" BorderThickness="1">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="btnDetails" Content="Детали" Background="#3B82F6" Foreground="White" Width="110" Height="36" Margin="6" Click="btnDetails_Click"/>
+                <Button x:Name="btnEdit" Content="Редактировать" Background="#F59E0B" Foreground="White" Width="120" Height="36" Margin="6"  Click="btnEdit_Click"/>
+                <Button x:Name="btnQR" Content="QR-код" Background="#8B5CF6" Foreground="White" Width="110" Height="36" Margin="6"  Click="btnQR_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>
